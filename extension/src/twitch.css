@@ -1,0 +1,5 @@
+/* The stream video inside the player: the grid is placed in % of this box, as in OBS. */
+body.twitch #video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+body.twitch #grid, body.twitch #ogrid, body.twitch .shopzone { pointer-events: auto; }
+body.twitch #card { max-width: calc(100vw - 8px); }
+@media (max-width: 520px) { body.twitch #card { width: 240px; font-size: 12px; } }

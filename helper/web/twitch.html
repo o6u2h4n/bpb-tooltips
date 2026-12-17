@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BPB Overlay: link to Twitch</title>
+<style>
+  body { font: 15px/1.45 system-ui, "Segoe UI", sans-serif; background: #18181b; color: #efeff1; max-width: 620px; margin: 40px auto; padding: 0 16px; }
+  h1 { font-size: 22px; }
+  textarea { width: 100%; height: 90px; background: #0e0e10; color: #efeff1; border: 1px solid #45454a; border-radius: 6px; padding: 8px; font: 13px monospace; }
+  button { background: #9147ff; color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; font-size: 14px; cursor: pointer; margin-top: 8px; }
+  button.quiet { background: #3a3a3d; }
+  .box { background: #0e0e10; border: 1px solid #2c2c30; border-radius: 8px; padding: 12px; margin: 16px 0; }
+  .err { color: #ff8080; }
+  .muted { color: #adadb8; font-size: 13px; }
+  code { background: #26262c; padding: 1px 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>Link the overlay to Twitch</h1>
+<p>This lets viewers hover items on your stream through the BPB Tooltips Twitch extension.</p>
+<ol>
+  <li>On Twitch, open the extension's settings (Creator Dashboard &gt; Extensions &gt; BPB Tooltips &gt; Configure).</li>
+  <li>Click <b>Get connection code</b> and copy it.</li>
+  <li>Paste it below and click <b>Link</b>. You only do this once; it's saved on this PC.</li>
+</ol>
+<textarea id="code" placeholder="bpb1:..." spellcheck="false"></textarea>
+<button id="link">Link</button> <button id="unlink" class="quiet">Unlink</button>
+<p id="msg"></p>
+<div class="box">
+  <div><b>Status:</b> <span id="status">…</span></div>
+  <div class="muted" id="backend"></div>
+  <div class="muted" id="grid"></div>
+</div>
+<p class="muted">The grid position comes from the OBS overlay's setup mode. If it says "not set", open the overlay with <code>?setup=1</code> in OBS once, so the helper learns it.</p>
+<script src="twitch-link.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BPB Tooltips settings</title>
+<link rel="stylesheet" href="config.css">
+</head>
+<body>
+<h1>BPB Tooltips</h1>
+<p>Viewers hover items in your Backpack Battles backpack on stream and see each item's card, with what sits on its star and diamond squares.</p>
+<h2>Set up once</h2>
+<ol>
+  <li>Start Backpack Battles with the Steam launch option <code>-write_state</code>.</li>
+  <li>Run <b>bpb-overlay.exe</b> on your streaming PC and line up its grid in OBS (its README explains how).</li>
+  <li>Click <b>Get connection code</b>, copy the code, and paste it on the helper's page at <code>http://127.0.0.1:8765/twitch</code>.</li>
+</ol>
+<button id="get" disabled>Get connection code</button>
+<div id="codebox" class="hidden">
+  <textarea id="code" readonly spellcheck="false"></textarea>
+  <button id="copy" class="quiet">Copy</button>
+  <p class="muted">Keep this code to yourself: anyone with it can change what viewers see in your backpack. To replace it, the extension's secret has to be changed.</p>
+</div>
+<p id="msg"></p>
+<h2>Is it working?</h2>
+<p id="live" class="muted">Checking…</p>
+<p class="muted small">Item data and pictures: Backpack Battles Wiki (CC BY-SA). Unofficial, not made by PlayWithFurcifer.</p>
+<script src="https://extension-files.twitch.tv/helper/v1/twitch-ext.min.js"></script>
+<script src="ebs.js"></script>
+<script src="config.js"></script>
+</body>
+</html>

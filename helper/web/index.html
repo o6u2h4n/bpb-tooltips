@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BPB Overlay</title>
+<link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+<div id="grid"><div id="marks"></div></div>
+<div id="setup" class="hidden">
+  <b>Line up the grid</b>
+  <p>Drag the gold grid onto the game's backpack squares, and drag its corner to resize it. Arrow keys nudge it, Shift+arrows resize it. It saves by itself.</p>
+  <p id="status">Starting…</p>
+  <p class="small">Position: <code id="pos"></code></p>
+</div>
+<div id="card" class="hidden"></div>
+<script src="chrome-shim.js"></script>
+<script src="wikitext.js"></script>
+<script src="data.js"></script>
+<script src="overlay.js"></script>
+</body>
+</html>

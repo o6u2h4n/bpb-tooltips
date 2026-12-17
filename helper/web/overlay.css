@@ -1,0 +1,61 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden;
+  color: #efeff1; font: 13px/1.35 system-ui, "Segoe UI", sans-serif; }
+/* The hover area over the game's backpack. Invisible on stream; outlined in setup mode. */
+#grid { position: absolute; }
+#marks, #ogrid .marks { position: absolute; inset: 0; pointer-events: none; }
+#ogrid { position: absolute; }
+#ogrid .tag { display: none; }
+body.setup #ogrid { outline: 2px dashed #ff7a7a; background: rgba(255, 122, 122, .06); pointer-events: none;
+  background-image: linear-gradient(to right, rgba(255,122,122,.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,122,122,.5) 1px, transparent 1px);
+  background-size: calc(100% / 9) calc(100% / 7); }
+body.setup #ogrid .tag { display: block; position: absolute; left: 0; bottom: 100%; padding: 1px 6px; background: #ff7a7a; color: #1b0606;
+  font-size: 11px; font-weight: 600; border-radius: 4px 4px 0 0; }
+body.setup #grid { cursor: move; background: rgba(245, 197, 66, .08);
+  background-image: linear-gradient(to right, rgba(245,197,66,.7) 1px, transparent 1px), linear-gradient(to bottom, rgba(245,197,66,.7) 1px, transparent 1px);
+  background-size: calc(100% / 9) calc(100% / 7); outline: 2px solid #f5c542; }
+#grid .handle { position: absolute; right: -9px; bottom: -9px; width: 18px; height: 18px; border-radius: 50%;
+  background: #f5c542; cursor: nwse-resize; display: none; }
+body.setup #grid .handle { display: block; }
+body.setup #grid .tag { position: absolute; left: 0; bottom: 100%; padding: 1px 6px; background: #f5c542; color: #1b1406;
+  font-size: 11px; font-weight: 600; border-radius: 4px 4px 0 0; }
+#grid .tag { display: none; }
+body.setup #grid .tag { display: block; }
+/* Hover boxes over the shop's places: invisible on stream, outlined in setup mode. */
+.shopzone { position: absolute; }
+.shopzone .tag { display: none; }
+body.setup .shopzone { outline: 2px dashed #7fd8ff; background: rgba(127, 216, 255, .08); pointer-events: none; }
+body.setup .shopzone .tag { display: block; position: absolute; left: 0; top: 0; padding: 1px 6px; background: #7fd8ff; color: #06141b;
+  font-size: 11px; font-weight: 600; border-radius: 0 0 4px 0; }
+#card .where { font-size: 11px; color: #7fd8ff; font-weight: 600; }
+#card .where.opp { color: #ff9a9a; }
+/* Shown only while someone hovers an item. */
+.mk { position: absolute; border-radius: 4px; }
+.mk.own { border: 2px solid #f5c542; }
+.mk.star, .mk.diamond { display: grid; place-items: center; font-size: 18px; font-weight: 700; text-shadow: 0 0 3px #000, 0 0 6px #000; }
+.mk.star { color: #ffd84a; border: 2px dashed rgba(255, 216, 74, .8); }
+.mk.diamond { color: #7fd8ff; border: 2px dashed rgba(127, 216, 255, .8); }
+.mk.filled { background: rgba(255, 255, 255, .12); }
+#setup { position: fixed; left: 16px; top: 16px; width: 330px; padding: 10px 12px; background: rgba(14, 14, 16, .92);
+  border: 1px solid #f5c542; border-radius: 10px; z-index: 5; }
+#setup p { margin: 6px 0 0; }
+#setup .small { font-size: 11px; color: #adadb8; }
+#setup code { user-select: all; }
+#card { position: fixed; z-index: 10; width: 300px; background: #0e0e10; color: #efeff1; border: 1px solid #45454a; border-radius: 10px;
+  padding: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.6); pointer-events: none; }
+#card .top { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+#card .top img { width: 56px; height: 56px; object-fit: contain; }
+#card h3 { margin: 0; font-size: 15px; }
+#card .meta { font-size: 12px; color: #adadb8; }
+#card dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 6px 0; }
+#card dt { color: #adadb8; }
+#card dd { margin: 0; }
+#card .fx { white-space: pre-wrap; margin-top: 6px; border-top: 1px solid #2c2c30; padding-top: 6px; }
+#card .spots { margin-top: 6px; border-top: 1px solid #2c2c30; padding-top: 6px; }
+#card .spots div { margin-top: 2px; }
+#card .spots .s { color: #ffd84a; }
+#card .spots .d { color: #7fd8ff; }
+#card .spots .none { color: #adadb8; }
+#card .rcp { margin-top: 6px; font-size: 12px; color: #d6c3a1; }
+#card .credit { margin-top: 6px; font-size: 10px; color: #6f6f78; }
+.hidden { display: none !important; }

@@ -1,0 +1,9 @@
+{
+  "name": "bpb-helper-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "test": "node test/worker.test.mjs"
+  }
+}

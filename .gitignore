@@ -1,0 +1,8 @@
+# Build output (the extension zip has your backend address baked in)
+extension/dist/
+helper/dist/
+# Your own game files for tests (state.json copies)
+helper/dev/samples/
+node_modules/
+.wrangler/
+.dev.vars

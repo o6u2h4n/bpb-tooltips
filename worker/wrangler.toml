@@ -1,0 +1,14 @@
+# Cloudflare Worker for the BPB Helper Twitch extension.
+# Deploy with:  npx wrangler deploy
+name = "bpb-helper"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Your extension's Client ID from the Twitch developer console (Extension Settings > Client ID).
+CLIENT_ID = "PASTE_CLIENT_ID_HERE"
+# Leave empty while the extension runs only on your own channel.
+OWNER_ID = ""
+
+# The extension secret is NOT written here. Set it with:
+#   npx wrangler secret put EXTENSION_SECRET
