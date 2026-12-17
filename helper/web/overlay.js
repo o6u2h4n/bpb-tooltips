@@ -447,6 +447,8 @@
       lay = layout(state, index);
       olay = layout(state, index, 'opponent');
       if (setup) return;
+      // With no backpack yet (helper not linked, or another game on stream) nothing takes the mouse.
+      gridEl.classList.toggle('hidden', !(lay.items.length || lay.bags.length));
       oppEl.classList.toggle('hidden', !(olay.items.length || olay.bags.length));
       Object.keys(zones).forEach((slot) => zones[slot].classList.toggle('hidden', !lay.shop.some((e) => e.slot === slot)));
     }
@@ -492,6 +494,7 @@
     }
 
     tellHelper(placeGrid());
+    relayout();
     setStatus();
     connect();
     loadData();

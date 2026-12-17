@@ -87,6 +87,11 @@ The helper saves the link and grid position in `%APPDATA%\bpb-overlay\config.jso
 Two helper tests read real game files from `helper/dev/samples/` and skip when that folder is
 empty; it isn't included here.
 
+## Privacy policy and terms
+
+- [Privacy policy](docs/PRIVACY.md)
+- [Terms of use](docs/TERMS.md)
+
 ## Credits and license notes
 
 Item data and pictures: Backpack Battles Wiki contributors, CC BY-SA. Backpack Battles is a game by

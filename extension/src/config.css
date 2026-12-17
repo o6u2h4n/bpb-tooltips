@@ -2,7 +2,7 @@ body { font: 14px/1.45 system-ui, "Segoe UI", sans-serif; background: #18181b; c
 h1 { font-size: 20px; margin: 4px 0 8px; }
 h2 { font-size: 15px; margin: 18px 0 6px; }
 code { background: #26262c; padding: 1px 4px; border-radius: 4px; }
-button { background: #9147ff; color: #fff; border: 0; border-radius: 6px; padding: 7px 14px; font-size: 14px; cursor: pointer; }
+button { background: #d9a92e; color: #1b1406; border: 0; border-radius: 6px; padding: 7px 14px; font-size: 14px; cursor: pointer; }
 button[disabled] { opacity: .5; cursor: default; }
 button.quiet { background: #3a3a3d; margin-top: 6px; }
 textarea { width: 100%; height: 70px; margin-top: 10px; background: #0e0e10; color: #efeff1; border: 1px solid #45454a; border-radius: 6px; padding: 8px; font: 12px monospace; box-sizing: border-box; }
@@ -10,3 +10,4 @@ textarea { width: 100%; height: 70px; margin-top: 10px; background: #0e0e10; col
 .small { font-size: 11px; }
 .err { color: #ff8080; }
 .hidden { display: none; }
+a { color: #7fd8ff; }

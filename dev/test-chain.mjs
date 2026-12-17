@@ -85,11 +85,13 @@ tw.ctx.forEach((cb) => cb({ videoResolution: '1920x1080', displayResolution: '10
 const video = d.getElementById('video');
 ok(video.style.top === '96px' && video.style.height === '576px' && video.style.width === '1024px', 'grid box follows the video inside the player (black bars top and bottom)');
 
+ok(d.getElementById('grid').classList.contains('hidden'), 'before any backpack arrives, nothing over the video takes the mouse');
 // Saved copy when the viewer opens the stream
 w.Twitch.ext.configuration.developer = { version: '1', content: savedMsg };
 tw.cfg.forEach((cb) => cb());
 const grid = d.getElementById('grid');
 ok(grid.style.left === '52%' && grid.style.width === '40%', 'grid position comes from the helper\'s message');
+ok(!grid.classList.contains('hidden'), 'once a backpack arrives, its hover area is there');
 // jsdom has no layout: give the grid the box a browser would.
 const gbox = () => ({ left: 1024 * 0.52, top: 96 + 576 * 0.22, width: 1024 * 0.40, height: 576 * 0.54 });
 grid.getBoundingClientRect = gbox;
@@ -142,6 +144,7 @@ const empty = Object.assign({}, moved, { n: moved.n + 2000, i: [] });
 tw.listeners.forEach((cb) => cb('broadcast', 'application/json', JSON.stringify(empty)));
 hover(7, 2);
 ok(card.classList.contains('hidden'), 'game closed (empty backpack): no cards');
+ok(grid.classList.contains('hidden'), 'game closed: the hover area goes away again');
 ok(p.fetched.every((u) => u.startsWith(EBS)), 'every request goes to the backend only');
 ok(p.errors.length === 0, 'no script errors ' + p.errors.join(' | '));
 p.dom.window.close();
@@ -158,6 +161,7 @@ const g2 = q.d.getElementById('grid');
 const b = gbox();
 g2.dispatchEvent(new q.w.MouseEvent('mousemove', { clientX: b.left + 3.5 * b.width / 9, clientY: b.top + 1.5 * b.height / 7, bubbles: true }));
 ok(q.d.getElementById('card').classList.contains('hidden'), 'a saved backpack older than 15 minutes is not shown');
+ok(g2.classList.contains('hidden'), 'an old saved backpack leaves no hover area');
 ok(q.fetched.length > 0 && q.fetched.every((u) => u.startsWith(EBS + '/wiki?url=' + encodeURIComponent('https://backpackbattles.wiki.gg/api.php'))), 'item data is asked from the backend\'s wiki copy');
 q.dom.window.close();
 
@@ -171,6 +175,8 @@ const cw = cfgDom.window;
 await sleep(30);
 const cd = cw.document;
 ok(cd.getElementById('get').disabled, 'button waits for Twitch sign-in');
+const rel = cd.querySelector('a[href="https://github.com/o6u2h4n/bpb-tooltips/releases"]');
+ok(rel && rel.target === '_blank' && /noopener/.test(rel.rel) && /↗/.test(rel.textContent), 'settings page links the helper download, marked as off-site');
 cw.__tw.auth.forEach((cb) => cb({ channelId: channel, clientId: 'testclient', token: bTok, userId: 'U' + channel }));
 cw.Twitch.ext.configuration.developer = { version: '1', content: savedMsg };
 cw.__tw.cfg.forEach((cb) => cb());

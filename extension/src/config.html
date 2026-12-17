@@ -8,17 +8,19 @@
 <body>
 <h1>BPB Tooltips</h1>
 <p>Viewers hover items in your Backpack Battles backpack on stream and see each item's card, with what sits on its star and diamond squares.</p>
+<p class="muted">BPB Tooltips needs a small free helper program on your Windows streaming PC. It reads the item list that the game writes and sends it here. Viewers see nothing until it runs.</p>
 <h2>Set up once</h2>
 <ol>
-  <li>Start Backpack Battles with the Steam launch option <code>-write_state</code>.</li>
-  <li>Run <b>bpb-overlay.exe</b> on your streaming PC and line up its grid in OBS (its README explains how).</li>
-  <li>Click <b>Get connection code</b>, copy the code, and paste it on the helper's page at <code>http://127.0.0.1:8765/twitch</code>.</li>
+  <li>Download the helper (<b>bpb-overlay.exe</b>) from <a href="https://github.com/o6u2h4n/bpb-tooltips/releases" target="_blank" rel="noopener noreferrer">the BPB Tooltips releases page on GitHub ↗</a> (opens a new tab, off Twitch).</li>
+  <li>In Steam, open Backpack Battles &gt; Properties and set the launch option <code>-write_state</code>.</li>
+  <li>Run bpb-overlay.exe. In OBS, add a Browser source <code>http://127.0.0.1:8765/?setup=1</code> over the game, use Interact to drag the gold grid onto your backpack, then remove <code>?setup=1</code>.</li>
+  <li>Click <b>Get connection code</b> below, copy the code, open <code>http://127.0.0.1:8765/twitch</code> on your PC, paste it and click <b>Link</b>.</li>
 </ol>
 <button id="get" disabled>Get connection code</button>
 <div id="codebox" class="hidden">
   <textarea id="code" readonly spellcheck="false"></textarea>
   <button id="copy" class="quiet">Copy</button>
-  <p class="muted">Keep this code to yourself: anyone with it can change what viewers see in your backpack. To replace it, the extension's secret has to be changed.</p>
+  <p class="muted">Keep this code to yourself: anyone with it can change what viewers see in your backpack.</p>
 </div>
 <p id="msg"></p>
 <h2>Is it working?</h2>

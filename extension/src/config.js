@@ -38,7 +38,7 @@
         $('code').value = j.code;
         $('codebox').classList.remove('hidden');
       })
-      .catch((e) => { $('msg').className = 'err'; $('msg').textContent = 'Could not get the code: ' + e.message + '. Check that the backend is deployed.'; })
+      .catch((e) => { $('msg').className = 'err'; $('msg').textContent = 'Could not get the code: ' + e.message + '. Please try again in a minute.'; })
       .finally(() => { $('get').disabled = false; });
   });
   $('copy').addEventListener('click', () => {
